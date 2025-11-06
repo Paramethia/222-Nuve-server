@@ -30,9 +30,13 @@ ex.use(cors({
 }));
 
 // Root route testing
-
 ex.get('/', (req, res) => {
     res.send("Server is running!");
+});
+
+// Ping server to get ready for requests
+ex.get("/ping", (req, res) => {
+  	res.status(200).json({ status: "ok" });
 });
 
 // Create new bookings
@@ -115,5 +119,6 @@ ex.get('/booking-data', async (req, res) => {
 ex.listen(port, () => {
     console.log(`Server is listening on port ${port}`);
 });
+
 
 
