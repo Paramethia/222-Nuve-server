@@ -6,19 +6,20 @@ const ex = express();
 
 const port = process.env.PORT;
 
+const dbHost = process.env.HOST;
 const dbUser = process.env.USER;
 const dbPort = process.env.DB_PORT;
 const dbPassword = process.env.PASSWORD;
 
 const connection = new Pool({
-	host: "render.com",
+	host: dbHost,
 	user: dbUser,
 	port: dbPort,
 	password: dbPassword,
 	database: "222-nuve-db"
 });
 
-connection.connect().then(( )=> console.log("Connected to the database"));
+connection.connect().then(( ) => console.log("Connected to the database")).catch(() => console.log("Cound not connect to database"));
 
 ex.use(cors());
 ex.use(express.json());
@@ -114,4 +115,5 @@ ex.get('/booking-data', async (req, res) => {
 ex.listen(port, () => {
     console.log(`Server is listening on port ${port}`);
 });
+
 
