@@ -11,17 +11,22 @@ const dbPort = process.env.DB_PORT;
 const dbPassword = process.env.PASSWORD;
 
 const connection = new Pool({
-	host: "localhost",
+	host: "render.com",
 	user: dbUser,
 	port: dbPort,
 	password: dbPassword,
-	database: "222-nuve-db-dev"
+	database: "222-nuve-db"
 });
 
-connection.connect().then(()=> console.log("Connected to the database"));
+connection.connect().then(( )=> console.log("Connected to the database"));
 
 ex.use(cors());
 ex.use(express.json());
+ex.use(cors({
+    origin: "https://222-nuve.vercel.app",
+    methods: ['GET', 'POST'],
+    credentials: true
+}));
 
 // Root route testing
 
@@ -109,3 +114,4 @@ ex.get('/booking-data', async (req, res) => {
 ex.listen(port, () => {
     console.log(`Server is listening on port ${port}`);
 });
+
